@@ -1,0 +1,41 @@
+{% extends "base.njk" %}
+{% from "lead-form.njk" import leadForm %}
+{%- set mat = collections.materiais | buscaMaterial(page.fileSlug) -%}
+
+{% block jsonld %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "DigitalDocument",
+  "name": title,
+  "description": description,
+  "url": page.url | absoluto(site.url),
+  "image": (cover or site.ogImage) | absoluto(site.url),
+  "inLanguage": "pt-BR",
+  "encodingFormat": "application/pdf",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": site.org, "url": site.url }
+} | json | safe }}</script>
+{% endblock %}
+
+{% block main %}
+<section class="bhero mat-hero"><div class="w">
+  <nav class="crumbs crumbs-w" aria-label="Você está em"><a href="/">Início</a> › <a href="/materiais/">Materiais</a></nav>
+  <span class="eyebrow">Material gratuito{% if paginas %} · {{ paginas }} {{ "página" if paginas == 1 else "páginas" }}{% endif %}</span>
+  <h1>{{ title }}</h1>
+  <p>{{ description }}</p>
+</div></section>
+<section><div class="w mat-grid">
+  <div class="mat-info">
+    {%- if cover %}<img class="mat-cover" src="{{ cover }}" alt="{{ coverAlt or ('Capa do material ' + title) }}" width="800" height="600">{% endif %}
+    <div class="post"><div class="body">
+{{ content | safe }}
+    </div></div>
+    {%- if publico %}<p class="mat-publico"><strong>Para quem é:</strong> {{ publico }}</p>{% endif %}
+  </div>
+  <div class="mat-form">
+    <h2>Receba o material</h2>
+    <p>Preencha os dados abaixo. O download começa na hora e enviamos uma cópia para o seu e-mail.</p>
+    {%- if mat %}{{ leadForm(mat, "lf-mat") }}{% endif %}
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,22 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ site.url }}/</loc></url>
+  <url><loc>{{ site.url }}/quem-somos/</loc></url>
+  <url><loc>{{ site.url }}/blog/</loc>{% if collections.posts.length %}<lastmod>{{ collections.posts[0].date | iso }}</lastmod>{% endif %}</url>
+{%- for c in collections.categorias %}
+  <url><loc>{{ site.url }}/blog/categoria/{{ c.slug }}/</loc></url>
+{%- endfor %}
+{%- for p in collections.posts %}
+  <url><loc>{{ p.url | absoluto(site.url) }}</loc><lastmod>{{ (p.data.updated or p.date) | iso }}</lastmod></url>
+{%- endfor %}
+{%- if collections.materiais.length %}
+  <url><loc>{{ site.url }}/materiais/</loc></url>
+{%- for m in collections.materiais %}
+  <url><loc>{{ m.url | absoluto(site.url) }}</loc><lastmod>{{ (m.data.updated or m.date) | iso }}</lastmod></url>
+{%- endfor %}
+{%- endif %}
+</urlset>

@@ -1,0 +1,47 @@
+{%- set pageUrl = page.url | absoluto(site.url) -%}
+{%- set pageTitle = seoTitle or title -%}
+{%- set pageDesc = description -%}
+{%- set pageImage = (cover or site.ogImage) | absoluto(site.url) -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ pageUrl }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:title" content="{{ ogTitle or pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ pageUrl }}">
+<meta property="og:image" content="{{ pageImage }}">
+{%- if coverAlt %}
+<meta property="og:image:alt" content="{{ coverAlt }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ pageImage }}">
+{%- block metaExtra %}{% endblock %}
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Blog Circuitmaq" href="{{ '/blog/feed.xml' | absoluto(site.url) }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/js/config.js"></script>
+<script src="/js/analytics.js" defer></script>
+{%- block jsonld %}{% endblock %}
+</head>
+<body>
+{% include "header.njk" %}
+<main>
+{% block main %}{{ content | safe }}{% endblock %}
+</main>
+{% include "footer.njk" %}
+<script src="/js/lead.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{#- Formulário de captura para materiais (PDF).
+    Uso: {% from "lead-form.njk" import leadForm %}{{ leadForm(material, "id-unico") }}
+    material = item da coleção "materiais". -#}
+{% macro leadForm(material, uid) %}
+<form class="lead-form" data-lead="material"
+      data-material="{{ material.fileSlug }}"
+      data-titulo="{{ material.data.title }}"
+      data-arquivo="{{ material.data.arquivo }}" novalidate>
+  <div><label for="{{ uid }}-nome">Nome</label><input id="{{ uid }}-nome" name="nome" autocomplete="name" required></div>
+  <div><label for="{{ uid }}-email">E-mail corporativo</label><input id="{{ uid }}-email" name="email" type="email" autocomplete="email" required></div>
+  <div><label for="{{ uid }}-empresa">Empresa</label><input id="{{ uid }}-empresa" name="empresa" autocomplete="organization" required></div>
+  <div><label for="{{ uid }}-tel">WhatsApp</label><input id="{{ uid }}-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(54) 99999-9999" required></div>
+  <div class="hp" aria-hidden="true"><label for="{{ uid }}-site">Site</label><input id="{{ uid }}-site" name="site" tabindex="-1" autocomplete="off"></div>
+  <label class="full ok"><input type="checkbox" name="ok" required><span>Concordo em receber este material e contatos da Circuitmaq sobre o assunto, conforme a <a href="/privacidade.html">política de privacidade</a>. Posso cancelar quando quiser.</span></label>
+  <div class="full acts">
+    <button class="btn btn-or" type="submit">Baixar o material</button>
+    <span class="hint" role="status"></span>
+  </div>
+  <div class="full lead-ok" hidden>
+    <p><strong>Pronto!</strong> O download começou. Também enviamos o link para o seu e-mail.</p>
+    <a class="btn btn-ghost" href="{{ material.data.arquivo }}" target="_blank" rel="noopener" download>Abrir o PDF</a>
+  </div>
+</form>
+{% endmacro %}

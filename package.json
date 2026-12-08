@@ -1,0 +1,17 @@
+{
+  "name": "circuitmaq-site",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional da Circuitmaq (Eleventy, publicado no GitHub Pages).",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "cross-env CMQ_DRAFTS=1 eleventy --serve",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "cross-env": "^10.0.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0"
+  }
+}

@@ -1,0 +1,6 @@
+---
+permalink: /js/config.js
+eleventyExcludeFromCollections: true
+---
+/* Gerado a partir de _data/site.json. Não editar aqui. */
+window.CMQ = {{ { ga4Id: site.ga4Id, leadEndpoint: site.leadEndpoint, whatsapp: site.whatsapp, email: site.email } | json | safe }};

@@ -1,0 +1,18 @@
+---
+pagination:
+  data: collections.categorias
+  size: 1
+  alias: cat
+permalink: "/blog/categoria/{{ cat.slug }}/"
+eleventyComputed:
+  title: "{{ cat.nome }} | Blog Circuitmaq"
+  description: "Artigos da Circuitmaq sobre {{ cat.nome | lower }}: automação industrial, painéis elétricos, placas eletrônicas e software para a indústria."
+---
+{% extends "base.njk" %}
+{% block main %}
+<section class="bhero"><div class="w"><nav class="crumbs crumbs-w" aria-label="Você está em"><a href="/">Início</a> › <a href="/blog/">Blog</a></nav><span class="eyebrow">Categoria</span><h1>{{ cat.nome }}</h1></div></section>
+<section><div class="w">
+  <nav class="cats" aria-label="Categorias"><a href="/blog/">Todos</a>{% for c in collections.categorias %}<a {% if c.slug == cat.slug %}class="on" aria-current="page" {% endif %}href="/blog/categoria/{{ c.slug }}/">{{ c.nome }} <small>{{ c.posts.length }}</small></a>{% endfor %}</nav>
+  <div class="posts">{% for p in cat.posts %}{% include "card.njk" %}{% endfor %}</div>
+</div></section>
+{% endblock %}
