@@ -27,6 +27,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Circuitmaq Automações","description":"Painéis elétricos industriais, automação industrial, placas eletrônicas dedicadas e softwares industriais sob medida.","email":"comercial@circuitmaq.com.br","telephone":"+55 54 99674-2455","address":{"@type":"PostalAddress","streetAddress":"Av. Júlio Borella, 3553, sala 108","postalCode":"99150-000","addressLocality":"Marau","addressRegion":"RS","addressCountry":"BR"},"areaServed":"Norte do Rio Grande do Sul"}
 </script>
+<script src="/js/config.js"></script>
+<script src="/js/analytics.js" defer></script>
 </head>
 <body>
 
@@ -37,8 +39,8 @@
       <a href="quem-somos/">Quem somos</a>
       <a href="#servicos">Serviços</a>
       <a href="#cases">Cases</a>
-      <a href="#software">Software</a>
       <a href="blog/">Blog</a>
+      <a href="materiais/">Materiais</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-or" href="#contato">Solicitar orçamento</a>
@@ -297,7 +299,7 @@
           <div class="row" style="border-bottom:0"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small style="color:var(--blue2)">Onde estamos</small><span style="color:var(--navy)">Av. Júlio Borella, 3553, sala 108<br>Marau, Rio Grande do Sul</span></div></div>
         </div>
       </div>
-      <form id="form-contato" novalidate>
+      <form id="form-contato" data-lead="contato" novalidate>
         <div><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
         <div><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required></div>
         <div><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -305,7 +307,8 @@
         <div class="full"><label for="f-tipo">Qual é o seu caso?</label>
           <select id="f-tipo" name="tipo"><option>Sou fabricante de máquinas</option><option>Tenho uma fábrica</option><option>Quero conhecer os sistemas de registro de qualidade</option><option>Outro assunto</option></select></div>
         <div class="full"><label for="f-msg">Conte sobre o projeto</label><textarea id="f-msg" name="msg" placeholder="O que você quer automatizar, melhorar ou desenvolver? Se tiver prazo, conte também."></textarea></div>
-        <label class="full ok" style="text-transform:none;letter-spacing:0;font-weight:400;font:400 14px/1.5 var(--body)"><input type="checkbox" id="f-ok" required><span>Concordo em ser contatado pela Circuitmaq sobre esta solicitação. Os dados são usados só para isso, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
+        <label class="full ok" style="text-transform:none;letter-spacing:0;font-weight:400;font:400 14px/1.5 var(--body)"><input type="checkbox" id="f-ok" name="ok" required><span>Concordo em ser contatado pela Circuitmaq sobre esta solicitação. Os dados são usados só para isso, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
+        <div class="hp" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
         <div class="full acts">
           <button class="btn btn-or" type="submit">Enviar solicitação</button>
           <span class="hint" id="f-msg-ok" role="status"></span>
@@ -325,7 +328,7 @@
       </div>
       <div>
         <h4>Navegação</h4>
-        <a href="quem-somos/">Quem somos</a><a href="#caminhos">Como ajudamos</a><a href="#servicos">Serviços</a><a href="#como-trabalhamos">Como trabalhamos</a><a href="#cases">Cases</a><a href="#software">Software</a><a href="blog/">Blog</a>
+        <a href="quem-somos/">Quem somos</a><a href="#caminhos">Como ajudamos</a><a href="#servicos">Serviços</a><a href="#como-trabalhamos">Como trabalhamos</a><a href="#cases">Cases</a><a href="#software">Software</a><a href="blog/">Blog</a><a href="materiais/">Materiais</a>
       </div>
       <div>
         <h4>Contato</h4>
@@ -338,33 +341,7 @@
   </div>
 </footer>
 
-<script>
-(function(){
-  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSecUAmB2SQyQxVN8B-dgSI75b9qxerlfmAloVvZRpXYdyDxlQ/formResponse';
-  var sel=document.getElementById('f-tipo');
-  document.querySelectorAll('[data-tipo]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var v=a.getAttribute('data-tipo');
-      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===v){ sel.selectedIndex=i; break; } }
-    });
-  });
-  var f=document.getElementById('form-contato'), out=document.getElementById('f-msg-ok'), btn=f.querySelector('button[type=submit]');
-  var g=function(id){return document.getElementById(id).value.trim();};
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!g('f-nome')||!g('f-empresa')||!g('f-email')){ out.textContent='Preencha nome, empresa e e-mail.'; return; }
-    if(!document.getElementById('f-ok').checked){ out.textContent='Marque a concordância para enviar.'; return; }
-    var d=new URLSearchParams();
-    d.set('entry.1594606388',g('f-nome')); d.set('entry.1946539334',g('f-empresa')); d.set('entry.360238422',g('f-email'));
-    d.set('entry.1877078588',g('f-tel')); d.set('entry.253880028',sel.value); d.set('entry.917640775',g('f-msg'));
-    btn.disabled=true; out.textContent='Enviando...';
-    fetch(FORM,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()})
-      .then(function(){ f.reset(); out.textContent='Recebemos a sua solicitação. Nossa equipe retorna em breve.'; })
-      .catch(function(){ out.innerHTML='Não foi possível enviar agora. Fale conosco pelo <a href="https://wa.me/5554996742455" target="_blank" rel="noopener">WhatsApp</a> ou por <a href="mailto:comercial@circuitmaq.com.br">e-mail</a>.'; })
-      .then(function(){ btn.disabled=false; });
-  });
-})();
-</script>
+<script src="/js/lead.js" defer></script>
 <a class="wa-fab" href="https://api.whatsapp.com/send/?phone=5554996742455&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="Falar com a Circuitmaq pelo WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16.003 3C8.83 3 3.01 8.82 3.01 15.99c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72a12.96 12.96 0 0 0 6.3 1.61h.01c7.17 0 12.99-5.82 12.99-12.99C29 8.73 23.17 3 16.003 3Zm0 23.7h-.01a10.7 10.7 0 0 1-5.45-1.49l-.39-.23-3.98 1.02 1.06-3.88-.25-.4a10.7 10.7 0 0 1-1.64-5.7c0-5.9 4.8-10.7 10.7-10.7 2.86 0 5.54 1.11 7.56 3.14a10.62 10.62 0 0 1 3.13 7.57c0 5.9-4.8 10.67-10.73 10.67Zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.29-.11-.5-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.52 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
   <span class="wa-tip">Fale conosco</span>

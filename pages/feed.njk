@@ -1,0 +1,15 @@
+---
+permalink: /blog/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Blog Circuitmaq</title>
+<link>{{ "/blog/" | absoluto(site.url) }}</link>
+<atom:link href="{{ '/blog/feed.xml' | absoluto(site.url) }}" rel="self" type="application/rss+xml"/>
+<description>Automação, eletrônica e painéis industriais na prática.</description>
+<language>pt-BR</language>
+{%- for p in collections.posts %}
+<item><title>{{ p.data.title }}</title><link>{{ p.url | absoluto(site.url) }}</link><guid>{{ p.url | absoluto(site.url) }}</guid><pubDate>{{ p.date | rfc822 }}</pubDate><category>{{ p.data.category }}</category><description>{{ p.data.description }}</description></item>
+{%- endfor %}
+</channel></rss>

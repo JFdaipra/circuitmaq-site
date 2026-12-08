@@ -1,0 +1,20 @@
+---
+permalink: /materiais/
+title: "Materiais gratuitos | Circuitmaq"
+description: "Guias, checklists e materiais técnicos gratuitos da Circuitmaq sobre painéis elétricos, retrofit, automação industrial e placas eletrônicas."
+---
+{% extends "base.njk" %}
+{% block main %}
+<section class="bhero"><div class="w"><span class="eyebrow">Materiais</span><h1>Materiais gratuitos para a sua indústria</h1><p>Guias e checklists práticos, escritos pela equipe técnica da Circuitmaq, para quem projeta, fabrica e mantém máquinas e processos.</p></div></section>
+<section><div class="w">
+{%- if collections.materiais.length %}
+  <div class="posts">
+  {%- for m in collections.materiais %}
+    <a class="pc" href="{{ m.url }}"><img src="{{ m.data.cover or site.ogImage }}" alt="" loading="lazy" width="600" height="375"><div class="pb"><span class="tag">PDF gratuito{% if m.data.paginas %} · {{ m.data.paginas }} {{ "página" if m.data.paginas == 1 else "páginas" }}{% endif %}</span><h2>{{ m.data.title }}</h2><p>{{ m.data.description }}</p><span class="meta pc-go">Baixar material →</span></div></a>
+  {%- endfor %}
+  </div>
+{%- else %}
+  <div class="empty"><h2>Novos materiais em breve</h2><p>Estamos preparando guias práticos sobre painéis, retrofit e automação. Enquanto isso, veja os artigos e cases do <a href="/blog/">blog</a> ou <a href="/#contato">fale com a nossa equipe</a>.</p></div>
+{%- endif %}
+</div></section>
+{% endblock %}

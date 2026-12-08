@@ -1,0 +1,19 @@
+---
+permalink: /blog/
+title: "Blog | Circuitmaq: automação, eletrônica e painéis industriais"
+description: "Artigos e cases da Circuitmaq sobre automação industrial, painéis elétricos, placas eletrônicas e softwares sob medida."
+---
+{% extends "base.njk" %}
+{% block jsonld %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "Blog", "name": "Blog Circuitmaq", "url": "/blog/" | absoluto(site.url), "inLanguage": "pt-BR", "publisher": { "@type": "Organization", "name": site.org } } | json | safe }}</script>
+{% endblock %}
+{% block main %}
+<section class="bhero"><div class="w"><span class="eyebrow">Blog</span><h1>Automação, eletrônica e painéis na prática</h1><p>Conteúdo técnico e cases da Circuitmaq para quem projeta, fabrica e opera máquinas e linhas de produção.</p></div></section>
+<section><div class="w">
+  <nav class="cats" aria-label="Categorias"><a class="on" href="/blog/">Todos</a>{% for c in collections.categorias %}<a href="/blog/categoria/{{ c.slug }}/">{{ c.nome }} <small>{{ c.posts.length }}</small></a>{% endfor %}</nav>
+  <div class="posts">{% for p in collections.posts %}{% include "card.njk" %}{% endfor %}</div>
+  {%- if collections.materiais.length %}
+  <aside class="cta" style="margin-top:56px"><div><h3>Materiais gratuitos para baixar</h3><p>Guias e checklists práticos para quem cuida de máquinas, painéis e processos industriais.</p></div><a class="btn btn-or" href="/materiais/">Ver materiais</a></aside>
+  {%- endif %}
+</div></section>
+{% endblock %}

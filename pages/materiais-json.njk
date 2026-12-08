@@ -1,0 +1,5 @@
+---
+permalink: /materiais/index.json
+eleventyExcludeFromCollections: true
+---
+{{ collections.materiais | materiaisJson(site.url) | safe }}
