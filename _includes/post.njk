@@ -73,7 +73,7 @@
       {{ leadForm(mat, "lf-post") }}
     </aside>
     {%- endif %}
-    <aside class="cta"><div><h3>Quer conversar sobre o seu projeto?</h3><p>Conte o que você precisa automatizar, melhorar ou desenvolver. Nossa equipe retorna com a melhor opção para o seu caso.</p></div><a class="btn btn-or" href="/#contato">Solicitar orçamento</a></aside>
+    <aside class="cta"><div><h3>Quer conversar sobre o seu projeto?</h3><p>Conte o que você precisa automatizar, melhorar ou desenvolver. Nossa equipe retorna com a melhor opção para o seu caso.</p></div><a class="btn btn-or" href="{{ ctaUrl or '/#contato' }}">{{ ctaLabel or 'Solicitar orçamento' }}</a></aside>
   </div>
 </article>
 {%- set rel = collections.posts | relacionados(page.url, category) %}
