@@ -72,7 +72,14 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addFilter("absoluto", (path, base) =>
     /^https?:\/\//.test(path) ? path : String(base).replace(/\/$/, "") + path);
-  eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
+  // "<" escapado: um texto com "</script>" não fecha o bloco de JSON-LD antes da hora.
+  eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
+  // Perguntas do front matter (faq: [{ question, answer }]) no formato do Schema FAQPage.
+  eleventyConfig.addFilter("faqSchema", (faq) =>
+    (faq || [])
+      .filter((f) => f && f.question && f.answer)
+      .map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+  );
   // Relacionados: mesma categoria primeiro, depois os mais recentes
   eleventyConfig.addFilter("relacionados", (posts, url, categoria, n = 3) => {
     const outros = posts.filter((p) => p.url !== url);
