@@ -13,7 +13,9 @@ const stripHtml = (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(
 export default function (eleventyConfig) {
   // Arquivos estáticos copiados como estão
   for (const p of ["index.html", "privacidade.html", "quem-somos", "img", "js", "style.css",
-    "CNAME", "robots.txt", "materiais/arquivos"]) {
+    "CNAME", "robots.txt", "materiais/arquivos",
+    // Acesso da Central ao Search Console: se apagar, o Google retira o acesso.
+    "googlec1bc604525002ec2.html"]) {
     eleventyConfig.addPassthroughCopy(p);
   }
   eleventyConfig.ignores.add("README.md");
