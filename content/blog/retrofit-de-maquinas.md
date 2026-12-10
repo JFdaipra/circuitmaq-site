@@ -4,7 +4,7 @@ description: "Retrofit de máquinas: entenda o que é, quando modernizar compens
 date: 2026-12-10
 category: "Automação e gestão"
 cover: "/img/blog/retrofit-blog-d935c399.jpg"
-coverAlt: "Painel elétrico atualizado"
+coverAlt: "Operador com capacete ajusta máquina industrial em uma fábrica"
 tags: ["retrofit de máquinas","modernização de máquinas","retrofit industrial","troca de painéis elétricos"]
 material: ""
 ctaLabel: "Solicitar orçamento"
