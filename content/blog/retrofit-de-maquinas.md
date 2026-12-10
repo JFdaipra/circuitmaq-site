@@ -10,8 +10,6 @@ material: ""
 ctaLabel: "Solicitar orçamento"
 ctaUrl: "/#contato"
 faq: [{"question":"Retrofit serve para qualquer máquina?","answer":"Serve para a maioria das máquinas com boa estrutura mecânica. O diagnóstico inicial mostra se a modernização vale a pena ou se a troca é o melhor caminho."},{"question":"A máquina fica muito tempo parada?","answer":"Depende do tamanho do projeto. Boa parte do trabalho (projeto, montagem do painel e programação) é feita antes, para a máquina parar só na hora da troca."},{"question":"Dá para ligar a máquina modernizada a um sistema da fábrica?","answer":"Sim. Com um CLP atual, a máquina pode enviar dados de produção para um supervisório (SCADA) ou para um software de registro, como estado de operação, contagem de peças, paradas, alarmes e parâmetros de processo. A comunicação usa protocolos padrão do mercado, como Modbus TCP, EtherNet/IP, PROFINET e OPC UA, o que facilita a integração com os sistemas que a fábrica já utiliza. Este é um diferencial competitivo que permite calcular o OEE automaticamente, identificar as principais causas de parada, garantir rastreabilidade e planejar a manutenção com base em dados reais. Na modernização, definimos junto com você quais informações coletar, padronizamos as variáveis e configuramos a rede com segmentação e segurança, para que a máquina fique conectada sem expor a operação a riscos."}]
-# Rascunho da Central de Crescimento: para publicar, use o botão da Central ou apague a linha abaixo.
-draft: true
 ---
 Muitas fábricas têm máquinas com a parte mecânica em bom estado, mas com o comando elétrico velho: peças que já não se encontram, painel remendado e paradas que ninguém consegue explicar. Trocar a máquina inteira costuma ser caro e demorado.
 
