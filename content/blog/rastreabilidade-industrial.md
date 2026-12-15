@@ -4,7 +4,7 @@ seoTitle: "Rastreabilidade Industrial: como registrar o que é feito"
 description: "Rastreabilidade na fábrica: o que registrar na entrada e na saída. Entenda o impacto disso na operação e veja o que fazer para atingir melhores resultados!"
 date: 2026-12-15
 category: "Automação e gestão"
-cover: "/img/blog/blog-rastreabilidade-capa-b9a6fffb.jpg"
+cover: "/img/blog/2-19f2a64b.jpg"
 coverAlt: "Conteúdo sobre Automação e Gestão - Rastreabilidade na fábrica"
 tags: ["rastreabilidade industrial","software industrial","rastreabilidade de lote"]
 material: ""
@@ -15,7 +15,7 @@ Um cliente liga reclamando de um defeito em uma peça entregue há dois meses. A
 
 Se a resposta depende de abrir três planilhas, procurar um caderno de turno e perguntar para o operador mais antigo, a fábrica não tem rastreabilidade. Tem memória. E memória não passa em auditoria, não ajuda a limitar um recall e não escala quando a produção cresce.
 
-Neste artigo, escrito a partir da visão de produção e da de automação, mostramos o que registrar em cada etapa, como capturar esses dados sem depender de digitação e por que os softwares industriais são a ponte que liga o chão de fábrica à gestão.
+Neste artigo, escrito a partir da visão de produção e da de automação, mostramos o que registrar em cada etapa, como capturar esses dados sem depender de digitação e por que os [softwares industriais](/#softwares) são a ponte que liga o chão de fábrica à gestão.
 
 ## O que é rastreabilidade (e o que não é)
 
@@ -71,7 +71,7 @@ A camada 3 é a que costuma faltar. Sem ela, o ERP depende de apontamento manual
 
 Fala com a máquina: comunica com CLPs, balanças e leitores por protocolos industriais (Modbus, EtherNet/IP, PROFINET, OPC UA). Planilha e ERP genérico não fazem isso. Registro no instante do evento: o dado é carimbado com data e hora no momento em que ocorre, e não reconstruído no fim do turno. Integridade: campos obrigatórios, validações e trilha de quem alterou o quê, o que uma planilha editável não garante. Adaptado ao seu processo: cada fábrica tem suas receitas, etiquetas e regras. Um software sob medida modela o seu fluxo, em vez de forçar o seu fluxo em um módulo genérico. Conecta, não substitui: ele não compete com o ERP, complementa. O ERP segue cuidando de fiscal, financeiro e estoque, e o software industrial entrega a ele o dado do chão de fábrica.
 
-Um exemplo é o projeto de automação de uma planta de concreto, em que receitas cadastráveis pelo operador, monitoramento em tempo real por SCADA e coleta de dados operacionais com relatórios em formato compatível com Excel ligaram o processo à gestão. O mesmo princípio se aplica a qualquer fábrica que precise saber o que entrou, o que foi feito e o que saiu.
+Um exemplo é o [projeto de automação de uma planta de concreto](/blog/automacao-planta-de-concreto/), em que receitas cadastráveis pelo operador, monitoramento em tempo real por SCADA e coleta de dados operacionais com relatórios em formato compatível com Excel ligaram o processo à gestão. O mesmo princípio se aplica a qualquer fábrica que precise saber o que entrou, o que foi feito e o que saiu.
 
 ### Como começar: 7 passos práticos
 
@@ -87,8 +87,8 @@ Rastrear tudo, de uma vez. Comece pequeno, num produto ou numa linha, prove o va
 
 Consigo, em menos de 15 minutos, listar os lotes de matéria-prima usados em um produto acabado qualquer? Consigo, no mesmo prazo, listar os clientes que receberam produtos de um lote de matéria-prima específico? O peso ou a quantidade de entrada e saída é lido por equipamento, e não digitado? Sei qual receita e quais parâmetros rodaram em cada lote? Os registros têm data, hora e responsável confiáveis? O ERP recebe a produção sem digitação dupla? Os registros ficam guardados com cópia de segurança e por tempo definido?
 
-Se respondeu "não" a três ou mais, há espaço claro para ganho com software industrial e integração com as máquinas. Faça o diagnóstico de rastreabilidade para compreender melhor sua demanda.
+Se respondeu "não" a três ou mais, há espaço claro para ganho com software industrial e [integração com as máquinas](/#automacao). Faça o diagnóstico de rastreabilidade para compreender melhor sua demanda.
 
 ## Conclusão
 
-Rastreabilidade não é um relatório a mais: é a capacidade de a gestão enxergar a fábrica em tempo real e de a fábrica responder a qualquer pergunta com dado, e não com lembrança. O caminho passa por capturar na fonte (balança, leitor, CLP), organizar em um software de chão de fábrica e entregar ao ERP e aos painéis de gestão. É assim que automação e gestão deixam de ser áreas separadas.
+Rastreabilidade não é um relatório a mais: é a capacidade de a gestão enxergar a fábrica em tempo real e de a fábrica responder a qualquer pergunta com dado, e não com lembrança. O caminho passa por capturar na fonte (balança, leitor, CLP), organizar em um [software de chão de fábrica](/#softwares) e entregar ao ERP e aos painéis de gestão. É assim que automação e gestão deixam de ser áreas separadas.
