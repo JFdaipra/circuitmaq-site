@@ -89,6 +89,11 @@ export default function (eleventyConfig) {
     const resto = outros.filter((p) => p.data.category !== categoria);
     return [...mesma, ...resto].slice(0, n);
   });
+  // Material em PDF no meio do texto: a linha [[material:nome]] vira o quadro com o formulário (post.njk)
+  eleventyConfig.addFilter("partesDoPost", (html) =>
+    String(html || "").split(/<p>\[\[material:([a-z0-9-]+)\]\]<\/p>/)
+      .map((t, i) => (i % 2 ? { material: t } : { html: t.trim() }))
+      .filter((p) => p.material || p.html));
   eleventyConfig.addFilter("buscaMaterial", (materiais, slug) =>
     materiais.find((m) => m.fileSlug === slug));
 
@@ -96,6 +101,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("materiaisJson", (materiais, base) => JSON.stringify(materiais.map((m) => ({
     slug: m.fileSlug,
     titulo: m.data.title,
+    descricao: m.data.description,
     arquivo: /^https?:/.test(m.data.arquivo) ? m.data.arquivo : base + m.data.arquivo,
     pagina: base + m.url,
   })), null, 2));

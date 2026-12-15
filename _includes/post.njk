@@ -67,9 +67,25 @@
       <ol>{% for i in itens %}<li><a href="#{{ i.id }}">{{ i.texto }}</a></li>{% endfor %}</ol>
     </nav>
     {%- endif %}
+    {%- for parte in content | partesDoPost %}
+    {%- if parte.material %}
+    {%- set noTexto = collections.materiais | buscaMaterial(parte.material) %}
+    {%- if noTexto %}
+    <aside class="lead-box">
+      <div class="lead-intro">
+        <span class="eyebrow">Material gratuito</span>
+        <h2>{{ noTexto.data.title }}</h2>
+        <p>{{ noTexto.data.description }}</p>
+      </div>
+      {{ leadForm(noTexto, "lf-" + loop.index, true) }}
+    </aside>
+    {%- endif %}
+    {%- else %}
     <div class="body">
-{{ content | safe }}
+{{ parte.html | safe }}
     </div>
+    {%- endif %}
+    {%- endfor %}
     {%- if mat %}
     <aside class="lead-box" id="material">
       <div class="lead-intro">
@@ -77,7 +93,7 @@
         <h2>{{ mat.data.title }}</h2>
         <p>{{ mat.data.description }}</p>
       </div>
-      {{ leadForm(mat, "lf-post") }}
+      {{ leadForm(mat, "lf-post", true) }}
     </aside>
     {%- endif %}
     <aside class="cta"><div><h3>Quer conversar sobre o seu projeto?</h3><p>Conte o que você precisa automatizar, melhorar ou desenvolver. Nossa equipe retorna com a melhor opção para o seu caso.</p></div><a class="btn btn-or" href="{{ ctaUrl or '/#contato' }}">{{ ctaLabel or 'Solicitar orçamento' }}</a></aside>

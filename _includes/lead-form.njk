@@ -1,17 +1,20 @@
 {#- Formulário de captura para materiais (PDF).
     Uso: {% from "lead-form.njk" import leadForm %}{{ leadForm(material, "id-unico") }}
-    material = item da coleção "materiais". -#}
-{% macro leadForm(material, uid) %}
+    material = item da coleção "materiais".
+    curto = true pede só nome e e-mail (usado dentro dos posts). -#}
+{% macro leadForm(material, uid, curto=false) %}
 <form class="lead-form" data-lead="material"
       data-material="{{ material.fileSlug }}"
       data-titulo="{{ material.data.title }}"
       data-arquivo="{{ material.data.arquivo }}" novalidate>
   <div><label for="{{ uid }}-nome">Nome</label><input id="{{ uid }}-nome" name="nome" autocomplete="name" required></div>
-  <div><label for="{{ uid }}-email">E-mail corporativo</label><input id="{{ uid }}-email" name="email" type="email" autocomplete="email" required></div>
+  <div><label for="{{ uid }}-email">{{ "E-mail" if curto else "E-mail corporativo" }}</label><input id="{{ uid }}-email" name="email" type="email" autocomplete="email" required></div>
+  {%- if not curto %}
   <div><label for="{{ uid }}-empresa">Empresa</label><input id="{{ uid }}-empresa" name="empresa" autocomplete="organization" required></div>
   <div><label for="{{ uid }}-tel">WhatsApp</label><input id="{{ uid }}-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(54) 99999-9999" required></div>
+  {%- endif %}
   <div class="hp" aria-hidden="true"><label for="{{ uid }}-site">Site</label><input id="{{ uid }}-site" name="site" tabindex="-1" autocomplete="off"></div>
-  <label class="full ok"><input type="checkbox" name="ok" required><span>Concordo em receber este material e contatos da Circuitmaq sobre o assunto, conforme a <a href="/privacidade.html">política de privacidade</a>. Posso cancelar quando quiser.</span></label>
+  <label class="full ok"><input type="checkbox" name="ok" required><span>Concordo em receber este material, outros conteúdos e contatos da Circuitmaq, conforme a <a href="/privacidade.html">política de privacidade</a>. Posso cancelar quando quiser.</span></label>
   <div class="full acts">
     <button class="btn btn-or" type="submit">Baixar o material</button>
     <span class="hint" role="status"></span>

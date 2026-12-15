@@ -66,9 +66,15 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var nome = val(f, "nome"), empresa = val(f, "empresa"), mail = val(f, "email"), tel = val(f, "tel");
-      if (!nome || !empresa || !mail) { out.textContent = "Preencha nome, empresa e e-mail."; return; }
+      // O formulário curto (dentro dos posts) pede só nome e e-mail
+      var temEmpresa = Boolean(f.elements.empresa);
+      if (!nome || !mail || (temEmpresa && !empresa)) {
+        out.textContent = temEmpresa ? "Preencha nome, empresa e e-mail." : "Preencha nome e e-mail.";
+        return;
+      }
+      if (!temEmpresa) empresa = "Não informada";
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { out.textContent = "Confira o e-mail."; return; }
-      if (tipo === "material" && digitos(tel).length < 10) { out.textContent = "Informe o WhatsApp com DDD."; return; }
+      if (tipo === "material" && f.elements.tel && digitos(tel).length < 10) { out.textContent = "Informe o WhatsApp com DDD."; return; }
       if (f.elements.ok && !f.elements.ok.checked) { out.textContent = "Marque a concordância para continuar."; return; }
 
       var dados = Object.assign({
@@ -85,9 +91,15 @@
       btn.disabled = true;
       out.textContent = tipo === "material" ? "Liberando o material..." : "Enviando...";
 
-      enviar(dados).then(function () {
+      enviar(dados).catch(function (erro) {
+        if (erro.message !== "material") throw erro;
+        // Material publicado há poucos minutos: o backend ainda não o conhece. O contato é salvo mesmo assim.
+        return enviar(Object.assign({}, dados, {
+          tipo: "contato", assunto: "Baixou PDF: " + (f.getAttribute("data-titulo") || dados.material),
+        })).then(function () { return { semEmail: true }; });
+      }).then(function (r) {
         if (window.gtag) gtag("event", "generate_lead", { lead_tipo: tipo, material: dados.material || undefined });
-        if (tipo === "material") liberar(f, true);
+        if (tipo === "material") liberar(f, !(r && r.semEmail));
         else { f.reset(); out.textContent = "Recebemos a sua solicitação. Nossa equipe retorna em breve."; }
       }).catch(function () {
         if (tipo === "material") {

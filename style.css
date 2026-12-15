@@ -371,9 +371,12 @@ nav.crumbs,nav.cats,nav.toc{display:block}
 .toc a{display:inline;padding:0;border:0;font:500 15.5px/1.5 var(--body);letter-spacing:0;text-transform:none;color:var(--navy)}
 .post .body h2,.post .body h3{scroll-margin-top:96px}
 .lead-box{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:start;background:var(--gray);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:12px;padding:30px;margin:40px 0 0}
+.body+.lead-box{margin:14px 0 34px}
+.post .body img{border-radius:10px;margin:1.8rem auto;height:auto}
 .lead-box h2{font-size:22px;margin:0 0 10px}
 .lead-box p{margin:0;font-size:16px}
 .lead-box form{padding:24px}
+.lead-form label.ok span{font:400 14px/1.5 var(--body);letter-spacing:0;text-transform:none;color:var(--text)}
 .lead-ok p{margin:0 0 14px}
 .mat-hero h1{margin-top:6px}
 .mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}

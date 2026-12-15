@@ -10,10 +10,11 @@ Site institucional da Circuitmaq (https://circuitmaq.com.br). Ele é gerado com 
    - `cover` e `coverAlt`: imagem em `img/` e a descrição dela.
    - `material`: opcional, nome de um material de `content/materiais/` para mostrar o formulário de download no fim do post.
    - `draft: true`: opcional, para não publicar ainda.
-3. Escreva em Markdown e use `##` para os subtítulos. Com 3 ou mais `##`, o post ganha um sumário automático.
+3. Escreva em Markdown e use `##` para os subtítulos. Uma linha só com `[[material:nome-do-material]]` mostra ali o quadro do PDF, que pede nome e e-mail. Com 3 ou mais `##`, o post ganha um sumário automático.
 4. Faça o commit. Índice, categorias, feed RSS, sitemap e "Continue lendo" se atualizam sozinhos.
 
 ## Como publicar um material (PDF)
+O jeito mais fácil é pela Central de Crescimento, no botão "Adicionar PDF" do texto de um post. À mão:
 1. Coloque o PDF em `materiais/arquivos/`, com um nome difícil de adivinhar.
 2. Copie `content/materiais/exemplo.md` para `content/materiais/<url>.md`, preencha e troque `ativo: false` por `ativo: true`.
 3. Faça o commit. A landing `/materiais/<url>/` aparece na vitrine `/materiais/`.
