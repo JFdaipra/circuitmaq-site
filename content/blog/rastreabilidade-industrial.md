@@ -1,18 +1,15 @@
 ---
 title: "Rastreabilidade na fábrica: como registrar o que entra e o que sai"
-seoTitle: "Rastreabilidade na fábrica: como registrar o que é feito"
-description: "Rastreabilidade na fábrica: o que registrar na entrada e na saída"
+seoTitle: "Rastreabilidade Industrial: como registrar o que é feito"
+description: "Rastreabilidade na fábrica: o que registrar na entrada e na saída. Entenda o impacto disso na operação e veja o que fazer para atingir melhores resultados!"
 date: 2026-12-15
 category: "Automação e gestão"
-# Troque a capa por uma foto do projeto (1200×675) antes de publicar.
-cover: "/img/og.jpg"
-coverAlt: "Rastreabilidade na fábrica: como registrar o que entra e o que sai"
+cover: "/img/blog/blog-rastreabilidade-capa-b9a6fffb.jpg"
+coverAlt: "Conteúdo sobre Automação e Gestão - Rastreabilidade na fábrica"
 tags: ["rastreabilidade industrial","software industrial","rastreabilidade de lote"]
 material: ""
 ctaLabel: "Solicitar orçamento"
 ctaUrl: "/#contato"
-# Rascunho da Central de Crescimento: para publicar, use o botão da Central ou apague a linha abaixo.
-draft: true
 ---
 Um cliente liga reclamando de um defeito em uma peça entregue há dois meses. A pergunta que a fábrica precisa responder é simples: de qual lote de matéria-prima ela saiu, em qual máquina foi produzida, com quais parâmetros e quem recebeu os outros itens do mesmo lote?
 
@@ -44,6 +41,8 @@ Essa lacuna é exatamente o espaço em que os softwares industriais atuam.
 
 O segredo é definir uma unidade de rastreio (lote, ordem de produção, número de série) e garantir que ela seja carregada de uma ponta à outra. Em cada etapa, o mínimo útil é:
 
+![o que registrar](/img/blog/blog-rastreabilidade-etapas-c57241e3.jpg)
+
 1. Entrada: recebimento de matéria-prima Fornecedor, nota fiscal e lote do fornecedor; Data e hora do recebimento; Quantidade ou peso conferido (não só o declarado na nota); Resultado da inspeção, quando houver, e o lote interno gerado; Local de armazenamento.
 
 2. Processo: o que aconteceu na produção Ordem de produção, produto e máquina; Lotes de matéria-prima consumidos (a ligação com a entrada); Receita ou parâmetros efetivamente usados, e não só os planejados; Início, fim, operador e turno; Paradas, alarmes e eventos de qualidade; Quantidade boa, refugo e retrabalho.
@@ -61,6 +60,8 @@ Balanças e células de carga: o peso que entra e sai é o dado mais confiável 
 ### A ponte entre fábrica e gestão: a arquitetura
 
 Capturar o dado é metade do caminho. A outra metade é levá-lo até quem decide. Uma arquitetura típica tem quatro camadas:
+
+![a ponte entre fábrica e gestão](/img/blog/blog-rastreabilidade-camadas-e008943d.jpg)
 
 Campo: sensores, balanças, leitores e acionamentos; Controle: CLPs e IHMs que executam o processo e guardam o dado no momento em que ele acontece; Software de chão de fábrica: supervisório (SCADA), registro de produção e histórico, que recebem os dados das máquinas, associam ao lote e à ordem e armazenam em banco de dados; Gestão: ERP, relatórios, painéis de indicadores e o sistema da qualidade, que consomem dados já organizados.
 
@@ -82,9 +83,11 @@ Rastrear tudo, de uma vez. Comece pequeno, num produto ou numa linha, prove o va
 
 ## Sua rastreabilidade passa neste teste?
 
+[[material:diagnostico-de-rastreabilidade-material-tecnico-gratuito]]
+
 Consigo, em menos de 15 minutos, listar os lotes de matéria-prima usados em um produto acabado qualquer? Consigo, no mesmo prazo, listar os clientes que receberam produtos de um lote de matéria-prima específico? O peso ou a quantidade de entrada e saída é lido por equipamento, e não digitado? Sei qual receita e quais parâmetros rodaram em cada lote? Os registros têm data, hora e responsável confiáveis? O ERP recebe a produção sem digitação dupla? Os registros ficam guardados com cópia de segurança e por tempo definido?
 
-Se respondeu "não" a três ou mais, há espaço claro para ganho com software industrial e integração com as máquinas.
+Se respondeu "não" a três ou mais, há espaço claro para ganho com software industrial e integração com as máquinas. Faça o diagnóstico de rastreabilidade para compreender melhor sua demanda.
 
 ## Conclusão
 
